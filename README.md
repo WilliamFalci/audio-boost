@@ -17,8 +17,6 @@ A tiny open source Android app that amplifies your phone's audio beyond the norm
   <img src="docs/screenshots/notification.png" width="60%" alt="Notification with the −2 dB, +2 dB and off buttons">
 </p>
 
-The screenshots show the Italian interface.
-
 ## Install
 
 Download `AudioBoost.apk` from the [latest release](https://github.com/WilliamFalci/audio-boost/releases/latest), open it on your phone and allow installing from unknown sources.
