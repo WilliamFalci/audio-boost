@@ -23,7 +23,7 @@ public class BoostService extends Service {
 
     // Stato letto dall'activity: tutto gira sul main thread dello stesso processo.
     static boolean running;
-    static String error;
+    static int error; // id della stringa, 0 = nessun errore
     static int sessions;
     static Runnable listener;
 
@@ -36,7 +36,7 @@ public class BoostService extends Service {
     @Override public IBinder onBind(Intent i) { return null; }
 
     @Override public void onCreate() {
-        NotificationChannel ch = new NotificationChannel(CHANNEL, "Boost attivo", NotificationManager.IMPORTANCE_LOW);
+        NotificationChannel ch = new NotificationChannel(CHANNEL, getString(R.string.channel), NotificationManager.IMPORTANCE_LOW);
         ch.setShowBadge(false);
         getSystemService(NotificationManager.class).createNotificationChannel(ch);
         receiver = new BroadcastReceiver() {
@@ -70,12 +70,12 @@ public class BoostService extends Service {
             else startForeground(1, n);
         } catch (RuntimeException e) {
             Log.w("AudioBoost", e);
-            error = "Android ha bloccato l'avvio in background: riapri l'app e riattiva.";
+            error = R.string.error_background;
             stopSelf();
             return START_NOT_STICKY;
         }
         if (action.equals(STOP)) {
-            error = null;
+            error = 0;
             stopSelf();
             return START_NOT_STICKY;
         }
@@ -91,10 +91,10 @@ public class BoostService extends Service {
                 engine.setGain(db);
             }
             running = true;
-            error = null;
+            error = 0;
         } catch (RuntimeException e) {
             Log.w("AudioBoost", e);
-            error = "Questo metodo non funziona sul tuo telefono: provane un altro.";
+            error = R.string.error_method;
             stopSelf();
             return START_NOT_STICKY;
         }
@@ -124,9 +124,9 @@ public class BoostService extends Service {
                 new Intent(this, MainActivity.class), PendingIntent.FLAG_IMMUTABLE);
         return new Notification.Builder(this, CHANNEL)
                 .setSmallIcon(R.drawable.ic_stat)
-                .setContentTitle("Boost attivo: +" + db + " dB")
+                .setContentTitle(getString(R.string.notification_title, db))
                 .setContentIntent(open).setOngoing(true).setOnlyAlertOnce(true)
-                .addAction(action(DOWN, "−2 dB")).addAction(action(UP, "+2 dB")).addAction(action(STOP, "Spegni"))
+                .addAction(action(DOWN, "−2 dB")).addAction(action(UP, "+2 dB")).addAction(action(STOP, getString(R.string.turn_off)))
                 .build();
     }
 }

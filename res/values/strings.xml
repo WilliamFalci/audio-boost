@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="per_app_waiting">Waiting: stop and restart playback in the app</string>
+    <string name="off">Off</string>
+    <string name="active">On</string>
+    <string name="turn_on">Turn boost on</string>
+    <string name="turn_off">Turn off</string>
+    <string name="gain_desc">Boost in decibels</string>
+    <string name="volume_desc">Media volume</string>
+    <string name="volume_label">Media volume: %1$d/%2$d</string>
+    <string name="warning">Above +10 dB the sound may distort and, over time, damage your hearing and speaker. With headphones, start low.</string>
+    <string name="method">Method</string>
+    <string name="method_hint">If you hear no difference, try another method.</string>
+    <string name="channel">Boost on</string>
+    <string name="notification_title">Boost on: +%1$d dB</string>
+    <string name="error_background">Android blocked the background start: open the app and turn the boost on again.</string>
+    <string name="error_method">This method doesn\'t work on your phone: try another one.</string>
+    <string-array name="methods">
+        <item>Standard: all audio</item>
+        <item>Alternative: all audio, with limiter</item>
+        <item>Per app: compatible apps only (e.g. music players)</item>
+    </string-array>
+    <plurals name="per_app_active">
+        <item quantity="one">On for %d app</item>
+        <item quantity="other">On for %d streams</item>
+    </plurals>
+</resources>

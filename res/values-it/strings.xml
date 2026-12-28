@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="per_app_waiting">In attesa: ferma e riavvia la riproduzione nell\'app</string>
+    <string name="off">Spento</string>
+    <string name="active">Attivo</string>
+    <string name="turn_on">Attiva boost</string>
+    <string name="turn_off">Spegni</string>
+    <string name="gain_desc">Amplificazione in decibel</string>
+    <string name="volume_desc">Volume multimediale</string>
+    <string name="volume_label">Volume multimediale: %1$d/%2$d</string>
+    <string name="warning">Oltre +10 dB il suono può distorcere e, a lungo, danneggiare udito e altoparlante. Con le cuffie parti da valori bassi.</string>
+    <string name="method">Metodo</string>
+    <string name="method_hint">Se non senti differenza, prova un altro metodo.</string>
+    <string name="channel">Boost attivo</string>
+    <string name="notification_title">Boost attivo: +%1$d dB</string>
+    <string name="error_background">Android ha bloccato l\'avvio in background: riapri l\'app e riattiva.</string>
+    <string name="error_method">Questo metodo non funziona sul tuo telefono: provane un altro.</string>
+    <string-array name="methods">
+        <item>Standard: tutto l\'audio</item>
+        <item>Alternativo: tutto l\'audio, con limitatore</item>
+        <item>Per app: solo le app compatibili (es. lettori musicali)</item>
+    </string-array>
+    <plurals name="per_app_active">
+        <item quantity="one">Attivo su %d app</item>
+        <item quantity="many">Attivo su %d flussi</item>
+        <item quantity="other">Attivo su %d flussi</item>
+    </plurals>
+</resources>

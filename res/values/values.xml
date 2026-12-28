@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Audio Boost</string>
+    <string name="app_name" translatable="false">Audio Boost</string>
     <color name="bg">#FF14161B</color>
     <color name="accent">#FFFFB020</color>
     <style name="AppTheme" parent="android:Theme.Material.NoActionBar">

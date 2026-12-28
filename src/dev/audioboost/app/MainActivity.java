@@ -27,9 +27,6 @@ import java.util.function.IntConsumer;
 
 public class MainActivity extends Activity {
     private static final int ACCENT = 0xFFFFB020, TEXT = 0xFFF2F3F5, MUTED = 0xFFA4A9B4, CARD = 0xFF20242C, RED = 0xFFFF7A66;
-    private static final String[] MODES = {
-        "Standard: tutto l'audio", "Alternativo: tutto l'audio, con limitatore", "Per app: solo le app compatibili (es. lettori musicali)"
-    };
 
     private SharedPreferences prefs;
     private AudioManager audio;
@@ -67,7 +64,7 @@ public class MainActivity extends Activity {
         status.setGravity(Gravity.CENTER);
         main.addView(status);
         gain = seek(BoostEngine.MAX_DB, this::setDb);
-        gain.setContentDescription("Amplificazione in decibel");
+        gain.setContentDescription(getString(R.string.gain_desc));
         main.addView(gain, margins(16));
 
         LinearLayout chips = new LinearLayout(this);
@@ -86,7 +83,7 @@ public class MainActivity extends Activity {
         LinearLayout.LayoutParams pl = new LinearLayout.LayoutParams(-1, dp(56));
         pl.topMargin = dp(16);
         main.addView(power, pl);
-        warning = text("Oltre +10 dB il suono può distorcere e, a lungo, danneggiare udito e altoparlante. Con le cuffie parti da valori bassi.", 14, RED, false);
+        warning = text(getString(R.string.warning), 14, RED, false);
         main.addView(warning, margins(14));
 
         LinearLayout vol = card(root);
@@ -96,17 +93,18 @@ public class MainActivity extends Activity {
             try { audio.setStreamVolume(AudioManager.STREAM_MUSIC, v, 0); } catch (SecurityException ignored) { }
             refresh();
         });
-        volume.setContentDescription("Volume multimediale");
+        volume.setContentDescription(getString(R.string.volume_desc));
         vol.addView(volume, margins(10));
 
         LinearLayout method = card(root);
-        method.addView(text("Metodo", 16, TEXT, true));
-        method.addView(text("Se non senti differenza, prova un altro metodo.", 14, MUTED, false), margins(4));
+        method.addView(text(getString(R.string.method), 16, TEXT, true));
+        method.addView(text(getString(R.string.method_hint), 14, MUTED, false), margins(4));
         RadioGroup group = new RadioGroup(this);
-        for (int i = 0; i < MODES.length; i++) {
+        String[] methods = getResources().getStringArray(R.array.methods);
+        for (int i = 0; i < methods.length; i++) {
             RadioButton r = new RadioButton(this);
             r.setId(i + 1);
-            r.setText(MODES[i]);
+            r.setText(methods[i]);
             r.setTextColor(TEXT);
             r.setTextSize(15);
             r.setMinHeight(dp(48));
@@ -116,7 +114,7 @@ public class MainActivity extends Activity {
         group.check(prefs.getInt("mode", 0) + 1);
         group.setOnCheckedChangeListener((g, id) -> {
             prefs.edit().putInt("mode", id - 1).apply();
-            if (BoostService.running) send(BoostService.APPLY); else { BoostService.error = null; refresh(); }
+            if (BoostService.running) send(BoostService.APPLY); else { BoostService.error = 0; refresh(); }
         });
         method.addView(group, margins(8));
     }
@@ -163,17 +161,18 @@ public class MainActivity extends Activity {
         value.setTextColor(on ? ACCENT : MUTED);
         gain.setProgress(db);
         warning.setVisibility(db > 10 ? View.VISIBLE : View.GONE);
-        power.setText(on ? "Spegni" : "Attiva boost");
+        power.setText(on ? R.string.turn_off : R.string.turn_on);
         boolean perApp = prefs.getInt("mode", 0) == BoostEngine.PER_APP;
-        if (BoostService.error != null) status.setText(BoostService.error);
-        else if (!on) status.setText("Spento");
-        else if (!perApp) status.setText("Attivo");
-        else if (BoostService.sessions == 0) status.setText("In attesa: ferma e riavvia la riproduzione nell'app");
-        else status.setText("Attivo su " + BoostService.sessions + (BoostService.sessions == 1 ? " app" : " flussi"));
-        status.setTextColor(BoostService.error != null ? RED : MUTED);
+        if (BoostService.error != 0) status.setText(BoostService.error);
+        else if (!on) status.setText(R.string.off);
+        else if (!perApp) status.setText(R.string.active);
+        else if (BoostService.sessions == 0) status.setText(R.string.per_app_waiting);
+        else status.setText(getResources().getQuantityString(
+                R.plurals.per_app_active, BoostService.sessions, BoostService.sessions));
+        status.setTextColor(BoostService.error != 0 ? RED : MUTED);
         int v = audio.getStreamVolume(AudioManager.STREAM_MUSIC);
         volume.setProgress(v);
-        volumeLabel.setText("Volume multimediale: " + v + "/" + volume.getMax());
+        volumeLabel.setText(getString(R.string.volume_label, v, volume.getMax()));
     }
 
     // --- costruzione della vista ---
