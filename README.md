@@ -8,6 +8,19 @@ A tiny open source Android app that amplifies your phone's audio beyond the norm
 - No ads, no trackers, no Internet permission
 - About 25 KB, no third-party libraries
 
+<p>
+  <img src="docs/screenshots/off.png" width="30%" alt="Boost off, set to +5 dB">
+  <img src="docs/screenshots/on.png" width="30%" alt="Boost on at +10 dB">
+  <img src="docs/screenshots/warn.png" width="30%" alt="Boost on at +15 dB, with the hearing and speaker warning">
+</p>
+<p>
+  <img src="docs/screenshots/notification.png" width="60%" alt="Notification with the −2 dB, +2 dB and off buttons">
+</p>
+
+## Install
+
+Download `AudioBoost.apk` from the [latest release](https://github.com/WilliamFalci/audio-boost/releases/latest), open it on your phone and allow installing from unknown sources.
+
 Requires Android 8.0 or later. The interface is currently in Italian only.
 
 > [!WARNING]
